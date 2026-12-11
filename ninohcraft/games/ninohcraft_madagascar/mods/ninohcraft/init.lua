@@ -76,7 +76,9 @@ end)
 
 
 -- Cinematique d'ouverture NINOHCRAFT : scenes animees avant le menu.
-local function show_intro_scene(player, scene)
+local intro_sessions = {}
+local intro_counter = 0
+local function show_intro_scene(player, scene, token)
 	local name = player:get_player_name()
 	local fs = "formspec_version[4]size[13,8.5]"
 		.. "bgcolor[#050B16;true]"
@@ -127,12 +129,12 @@ local function show_intro_scene(player, scene)
 	if scene < 3 then
 		minetest.after(3.2, function()
 			local current = minetest.get_player_by_name(name)
-			if current then show_intro_scene(current, scene + 1) end
+			if current and intro_sessions[name] == token then show_intro_scene(current, scene + 1, token) end
 		end)
 	else
 		minetest.after(3.2, function()
 			local current = minetest.get_player_by_name(name)
-			if current then show_main_menu(current) end
+			if current and intro_sessions[name] == token then intro_sessions[name] = nil; show_main_menu(current) end
 		end)
 	end
 end
@@ -178,14 +180,18 @@ function show_main_menu(player)
 end
 
 minetest.register_on_joinplayer(function(player)
+	intro_counter = intro_counter + 1
+	local token = intro_counter
+	intro_sessions[player:get_player_name()] = token
 	minetest.after(0.8, function()
 		local current = minetest.get_player_by_name(player:get_player_name())
-		if current then show_intro_scene(current, 1) end
+		if current and intro_sessions[player:get_player_name()] == token then show_intro_scene(current, 1, token) end
 	end)
 end)
 
 minetest.register_on_player_receive_fields(function(player, formname, fields)
 	if formname == "ninohcraft:intro" and fields.skip then
+		intro_sessions[player:get_player_name()] = nil
 		show_main_menu(player)
 		return true
 	elseif formname == "ninohcraft:welcome" and fields.hanomboka then
