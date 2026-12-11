@@ -1,0 +1,3 @@
+[submodule "ninohcraft/engine/luanti"]
+	path = ninohcraft/engine/luanti
+	url = https://github.com/luanti-org/luanti.git
