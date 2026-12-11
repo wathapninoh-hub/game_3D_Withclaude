@@ -50,7 +50,7 @@ jobs:
 
       - name: Bundle NinohCraft Madagascar game
         run: |
-          echo "Preparing Malagasy game package, including house, ravinala, baobab, zebu and taxi-brousse models"
+          echo "Preparing ALJA BOT welcome screen and Malagasy visual assets"
           python3 - <<'PY'
           from pathlib import Path
           p = Path("ninohcraft/engine/luanti/android/app/build.gradle")
