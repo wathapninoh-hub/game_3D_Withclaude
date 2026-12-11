@@ -45,7 +45,32 @@ jobs:
           fi
           echo "Using SDK manager: $SDKMANAGER"
           yes | "$SDKMANAGER" --licenses
-          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;30.0.16248370"
+
+      - name: Bundle NinohCraft Madagascar game
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("ninohcraft/engine/luanti/android/app/build.gradle")
+          s = p.read_text()
+          old = '''\t\tcopy {
+          \t\t\tfrom "${localeFolder}" into "${assetsFolder}/locale"
+          \t\t}
+
+          \t\tfile("${assetsFolder}/.nomedia").text = ""'''
+          new = '''\t\tcopy {
+          \t\t\tfrom "${localeFolder}" into "${assetsFolder}/locale"
+          \t\t}
+          \t\tcopy {
+          \t\t\tfrom "${projRoot}/../../games/ninohcraft_madagascar"
+          \t\t\tinto "${assetsFolder}/games/ninohcraft_madagascar"
+          \t\t}
+
+          \t\tfile("${assetsFolder}/.nomedia").text = ""'''
+          if old not in s:
+              raise SystemExit("Could not find expected Luanti prepareAssets block")
+          p.write_text(s.replace(old, new, 1))
+          PY
 
       - name: Build Luanti Android debug APKs
         working-directory: ninohcraft/engine/luanti/android
