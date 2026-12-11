@@ -61,6 +61,34 @@ minetest.register_on_joinplayer(function(player)
 	})
 end)
 
+-- Malagasy landmarks and vehicles: low-poly OBJ meshes bundled with this game.
+local function mesh_node(name, description, model, groups)
+	minetest.register_node("ninohcraft:" .. name, {
+		description = description,
+		drawtype = "mesh",
+		mesh = "models/" .. model .. ".obj",
+		tiles = {tex},
+		paramtype = "light",
+		paramtype2 = "facedir",
+		groups = groups or {cracky = 2},
+		selection_box = {type = "fixed", fixed = {-0.5, -0.5, -0.5, 0.5, 0.5, 0.5}},
+		collision_box = {type = "fixed", fixed = {-0.5, -0.5, -0.5, 0.5, 0.5, 0.5}},
+	})
+end
+
+mesh_node("trano_gasy", "Trano Gasy", "trano_gasy", {choppy = 2, flammable = 2})
+mesh_node("ravinala", "Ravinala", "ravinala", {snappy = 2, flammable = 2})
+mesh_node("baobab", "Baobab", "baobab", {choppy = 2, flammable = 2})
+mesh_node("zebu", "Omby Zebu", "zebu", {snappy = 2})
+mesh_node("taxi_brousse", "Taxi-brousse Malagasy", "taxi_brousse", {cracky = 2})
+
+minetest.register_craft({
+	output = "ninohcraft:trano_gasy",
+	recipe = {{"ninohcraft:hazo", "ninohcraft:hazo", "ninohcraft:hazo"},
+	          {"ninohcraft:hazo", "", "ninohcraft:hazo"},
+	          {"ninohcraft:hazo", "ninohcraft:hazo", "ninohcraft:hazo"}},
+})
+
 -- Simple Malagasy landscape: rolling highlands, a broad rice-plain and scattered trees.
 minetest.register_on_generated(function(minp, maxp, seed)
 	if maxp.y < -8 or minp.y > 40 then return end
