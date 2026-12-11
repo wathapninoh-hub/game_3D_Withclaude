@@ -1,31 +1,25 @@
-# Luanti engine integration — NinohCraft
+# Luanti Android integration — NinohCraft
 
-This repository now tracks the upstream Luanti engine as a Git submodule at:
+The repository tracks the upstream Luanti engine as a Git submodule at:
 
 `ninohcraft/engine/luanti`
 
 Upstream: https://github.com/luanti-org/luanti  
 Pinned upstream revision: `b9f2853b39cef24b8c10b419a831c2819728486d`  
-Upstream source license: GNU LGPL 2.1 or later. Luanti's bundled media has separate licenses; retain upstream notices and attribution.
+Upstream source license: GNU LGPL 2.1 or later. Bundled media has separate licenses; retain upstream notices and attribution.
 
-## Get the engine source
+## Build an Android APK with GitHub Actions
 
-Clone this repository with submodules:
+The workflow `.github/workflows/ninohcraft-android.yml` checks out the repository with its submodule and runs Luanti's official Android Gradle build:
 
-```sh
-git clone --recurse-submodules https://github.com/wathapninoh-hub/game_3D_Withclaude.git
-```
+`cd ninohcraft/engine/luanti/android && ./gradlew app:assembleDebug`
 
-If the repository is already cloned:
+It uploads the generated debug APKs as the Actions artifact named `NinohCraft-Luanti-Android-debug`. The workflow can be started manually from the Actions tab using **Build NinohCraft Luanti Android APK**.
 
-```sh
-git submodule update --init --recursive
-```
+The APKs are debug builds for testing, not signed production releases. The build must complete successfully before an APK is available to download. Check the workflow run and its artifact; no APK is included in the Git repository.
 
-## Important build status
+## Current scope and next development steps
 
-This is the first integration step: it links the genuine Luanti source into the repository without copying thousands of upstream files or overwriting the existing Bus Simulator / Raylib prototype.
+This first build packages the upstream Luanti Android application. It does not yet include a custom Madagascar game/world, Malagasy interface, NinohCraft branding, or custom game assets. Those need to be added and tested as a separate game package before calling this a finished NinohCraft Madagascar release.
 
-The current `ninohcraft/android` Gradle project still builds the existing Raylib prototype. It does **not** yet build Luanti. A separate Android integration is required: Luanti's native dependencies, Android application/activity layer, assets, permissions, ABI settings, and Gradle/CMake configuration must be connected and tested before an APK can be claimed as ready.
-
-Do not remove the existing project while doing that port. Keep Luanti changes in this submodule or in a clearly tracked fork, and preserve upstream license notices.
+Keep the existing Bus Simulator and Raylib prototype intact. Do not remove upstream license notices.
