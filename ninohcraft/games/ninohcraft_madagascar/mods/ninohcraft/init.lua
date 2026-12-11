@@ -75,17 +75,31 @@ minetest.register_on_joinplayer(function(player)
 end)
 
 
--- Pejy fandraisana ALJA BOT alohan'ny hilalaovana.
+-- Pejy fandraisana voaravaka amin'ny endrika studio.
 minetest.register_on_joinplayer(function(player)
 	local name = player:get_player_name()
-	minetest.show_formspec(name, "ninohcraft:welcome",
-		"formspec_version[4]size[10,7]" ..
-		"bgcolor[#17251B;true]" ..
-		"label[2.0,0.8;ALJA BOT]" ..
-		"label[1.3,1.8;Tongasoa eto amin'ny NinohCraft Madagasikara!]" ..
-		"label[1.4,2.6;Mikaroka tanimbary, vohitra, ala ary tendrombohitra.]" ..
-		"label[1.4,3.3;Manangana trano gasy ary mahita ny zava-boahary Malagasy.]" ..
-		"button[3.2,5.1;3.6,0.9;hanomboka;HANOMBOKA NY LALAO]")
+	local fs = "formspec_version[4]size[12,8]"
+		.. "bgcolor[#101A16;true]"
+		.. "box[0.25,0.25;11.5,7.5;#182820]"
+		.. "box[0.4,0.4;11.2,1.45;#243D2D]"
+		.. "style_type[label;font=bold;textcolor=#F4D98B]"
+		.. "label[4.35,0.72;ALJA BOT STUDIO]"
+		.. "style_type[label;font=normal;textcolor=#FFFFFF]"
+		.. "label[3.05,1.28;MANOLORANA NY NINOHCRAFT MADAGASIKARA]"
+		.. "box[0.8,2.15;10.4,0.04;#C69B4B]"
+		.. "style_type[label;textcolor=#F4D98B]"
+		.. "label[1.15,2.65;TONGASOA ETO MADAGASIKARA]"
+		.. "style_type[label;textcolor=#E6EEE8]"
+		.. "label[1.15,3.25;Mikaroka tanimbary, vohitra, ala sy tendrombohitra.]"
+		.. "label[1.15,3.75;Manangana trano gasy ary fantaro ny zava-boahary Malagasy.]"
+		.. "box[1.15,4.55;9.7,0.85;#243D2D]"
+		.. "label[1.45,4.82;Lalao • Famoronana • Fikarohana]"
+		.. "style_type[button;bgcolor=#B98B3E;textcolor=#101A16;border=false]"
+		.. "button[3.65,6.05;4.7,0.85;hanomboka;HANOMBOKA NY LALAO]"
+		.. "style_type[button]"
+		.. "style_type[label;textcolor=#AFC2B4]"
+		.. "label[4.25,7.25;NINOHCRAFT  |  VITA AMIN'NY ALJA BOT STUDIO]"
+	minetest.show_formspec(name, "ninohcraft:welcome", fs)
 end)
 
 minetest.register_on_player_receive_fields(function(player, formname, fields)
