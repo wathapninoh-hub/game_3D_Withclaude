@@ -1,11 +1,24 @@
 -- NinohCraft Madagasikara: starter content for Luanti.
 -- Uses the engine's bundled fallback texture so the game is self-contained.
 local tex = "unknown_node.png"
+local textures = {
+	tany = "unknown_node.png^[colorize:#80512F:150",
+	ahitra = "unknown_node.png^[colorize:#3D9B45:170",
+	vato = "unknown_node.png^[colorize:#858B8D:130",
+	fasika = "unknown_node.png^[colorize:#D9BD82:170",
+	hazo = "unknown_node.png^[colorize:#754321:170",
+	ravina = "unknown_node.png^[colorize:#278A43:180",
+	rano = "unknown_node.png^[colorize:#258DC2:190",
+	tanimbary = "unknown_node.png^[colorize:#9DAE45:150",
+	baobab = "unknown_node.png^[colorize:#79502F:170",
+	zebu = "unknown_node.png^[colorize:#9B6840:170",
+	taxi_brousse = "unknown_node.png^[colorize:#E2C64C:170",
+}
 
 local function node(name, description, groups, tiles)
 	minetest.register_node("ninohcraft:" .. name, {
 		description = description,
-		tiles = tiles or {tex},
+		tiles = tiles or {textures[name] or tex},
 		groups = groups or {cracky = 3},
 		sounds = nil,
 	})
@@ -21,7 +34,7 @@ node("rano", "Rano", {liquid = 3, puts_out_fire = 1}, {tex})
 
 minetest.register_node("ninohcraft:tanimbary", {
 	description = "Tanimbary",
-	tiles = {tex},
+	tiles = {textures.tanimbary},
 	groups = {crumbly = 3, soil = 1},
 })
 
@@ -54,11 +67,33 @@ minetest.register_on_joinplayer(function(player)
 		hud_elem_type = "text",
 		position = {x = 0.5, y = 0.04},
 		offset = {x = 0, y = 0},
-		text = "NINOHCRAFT MADAGASIKARA",
+		text = "ALJA BOT | NINOHCRAFT MADAGASIKARA",
 		number = 0xF4D35E,
 		scale = {x = 100, y = 20},
 		alignment = {x = 0, y = 0},
 	})
+end)
+
+
+-- Pejy fandraisana ALJA BOT alohan'ny hilalaovana.
+minetest.register_on_joinplayer(function(player)
+	local name = player:get_player_name()
+	minetest.show_formspec(name, "ninohcraft:welcome",
+		"formspec_version[4]size[10,7]" ..
+		"bgcolor[#17251B;true]" ..
+		"label[2.0,0.8;ALJA BOT]" ..
+		"label[1.3,1.8;Tongasoa eto amin'ny NinohCraft Madagasikara!]" ..
+		"label[1.4,2.6;Mikaroka tanimbary, vohitra, ala ary tendrombohitra.]" ..
+		"label[1.4,3.3;Manangana trano gasy ary mahita ny zava-boahary Malagasy.]" ..
+		"button[3.2,5.1;3.6,0.9;hanomboka;HANOMBOKA NY LALAO]")
+end)
+
+minetest.register_on_player_receive_fields(function(player, formname, fields)
+	if formname == "ninohcraft:welcome" and fields.hanomboka then
+		minetest.close_formspec(player:get_player_name(), formname)
+		minetest.chat_send_player(player:get_player_name(), "Mirary lalao mahafinaritra! Tongasoa eto Madagasikara.")
+		return true
+	end
 end)
 
 -- Malagasy landmarks and vehicles: low-poly OBJ meshes bundled with this game.
@@ -67,7 +102,7 @@ local function mesh_node(name, description, model, groups)
 		description = description,
 		drawtype = "mesh",
 		mesh = "models/" .. model .. ".obj",
-		tiles = {tex},
+		tiles = {textures[name] or tex},
 		paramtype = "light",
 		paramtype2 = "facedir",
 		groups = groups or {cracky = 2},
