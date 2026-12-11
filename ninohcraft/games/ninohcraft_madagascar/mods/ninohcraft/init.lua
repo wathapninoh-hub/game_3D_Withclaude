@@ -75,8 +75,69 @@ minetest.register_on_joinplayer(function(player)
 end)
 
 
--- Pejy fandraisana ALJA BOT STUDIO: endrika matihanina.
-minetest.register_on_joinplayer(function(player)
+-- Cinematique d'ouverture NINOHCRAFT : scenes animees avant le menu.
+local function show_intro_scene(player, scene)
+	local name = player:get_player_name()
+	local fs = "formspec_version[4]size[13,8.5]"
+		.. "bgcolor[#050B16;true]"
+		.. "box[0.15,0.15;12.7,8.2;#101D2B]"
+		.. "box[0.15,0.15;12.7,0.42;#05080F]"
+		.. "box[0.15,7.93;12.7,0.42;#05080F]"
+		.. "style_type[label;font=bold;textcolor=#64C9FF]"
+	if scene == 1 then
+		fs = fs .. "box[0.55,0.85;11.9,5.95;#183B46]"
+			.. "box[0.55,4.65;11.9,2.15;#28513B]"
+			.. "box[0.55,5.7;11.9,1.1;#47704A]"
+			.. "style_type[label;font=bold;textcolor=#EAF7FF]"
+			.. "label[2.0,1.45;MADAGASIKARA]"
+			.. "style_type[label;font=normal;textcolor=#D7E8F2]"
+			.. "label[2.0,2.05;Nosy iray, tontolo iray, tantara maro...]"
+			.. "label[2.0,6.2;NY NOSY MAITSO - NY DIA MANOMBOKA]"
+	elseif scene == 2 then
+		fs = fs .. "box[0.55,0.85;11.9,5.95;#243D2D]"
+			.. "box[0.55,3.2;11.9,3.6;#78904B]"
+			.. "box[0.55,4.25;11.9,0.45;#B2B86A]"
+			.. "box[1.0,5.0;2.0,1.8;#8B603B]"
+			.. "box[3.3,5.0;2.0,1.8;#8B603B]"
+			.. "box[5.6,5.0;2.0,1.8;#8B603B]"
+			.. "style_type[label;font=bold;textcolor=#F4E5B5]"
+			.. "label[1.15,1.5;FIANARANA NY TANY]"
+			.. "style_type[label;font=normal;textcolor=#FFFFFF]"
+			.. "label[1.15,2.15;Tanimbary, vohitra ary tendrombohitra no miandry anao.]"
+			.. "label[1.15,6.25;TANIMBARY - VOHITRA - ALA]"
+	else
+		fs = fs .. "box[0.55,0.85;11.9,5.95;#263C50]"
+			.. "box[0.55,4.7;11.9,2.1;#344C3C]"
+			.. "box[2.0,3.6;5.0,1.0;#D6B34F]"
+			.. "box[2.45,3.15;1.1,0.65;#D6B34F]"
+			.. "box[5.3,3.15;1.1,0.65;#D6B34F]"
+			.. "style_type[label;font=bold;textcolor=#F4D99A]"
+			.. "label[1.15,1.5;NY FIAINANA MALAGASY]"
+			.. "style_type[label;font=normal;textcolor=#FFFFFF]"
+			.. "label[1.15,2.15;Manorena, mikaroka ary mamorona ny tantaranao.]"
+			.. "label[1.15,6.2;NY TANTARANAO NO MANOMBOKA ETO]"
+	end
+	fs = fs .. "style_type[label;font=bold;textcolor=#FFFFFF]"
+		.. "label[4.8,0.35;NINOHCRAFT CINEMATIC INTRO]"
+		.. "style_type[label;font=normal;textcolor=#B9CDE0]"
+		.. "label[5.3,7.35;SEHO " .. tostring(scene) .. " / 3]"
+		.. "style[skip;bgcolor=#D6AA55;textcolor=#101820;border=false]"
+		.. "button[10.15,7.12;2.1,0.62;skip;HIALA]"
+	minetest.show_formspec(name, "ninohcraft:intro", fs)
+	if scene < 3 then
+		minetest.after(3.2, function()
+			local current = minetest.get_player_by_name(name)
+			if current then show_intro_scene(current, scene + 1) end
+		end)
+	else
+		minetest.after(3.2, function()
+			local current = minetest.get_player_by_name(name)
+			if current then show_main_menu(current) end
+		end)
+	end
+end
+
+function show_main_menu(player)
 	local name = player:get_player_name()
 	local fs = "formspec_version[4]size[13,8.5]"
 		.. "bgcolor[#0B1512;true]"
@@ -114,10 +175,20 @@ minetest.register_on_joinplayer(function(player)
 		.. "style_type[label;font=normal;textcolor=#AFC2B4]"
 		.. "label[3.55,8.03;NINOHCRAFT  |  VITA AMIN'NY ALJA BOT STUDIO]"
 	minetest.show_formspec(name, "ninohcraft:welcome", fs)
+end
+
+minetest.register_on_joinplayer(function(player)
+	minetest.after(0.8, function()
+		local current = minetest.get_player_by_name(player:get_player_name())
+		if current then show_intro_scene(current, 1) end
+	end)
 end)
 
 minetest.register_on_player_receive_fields(function(player, formname, fields)
-	if formname == "ninohcraft:welcome" and fields.hanomboka then
+	if formname == "ninohcraft:intro" and fields.skip then
+		show_main_menu(player)
+		return true
+	elseif formname == "ninohcraft:welcome" and fields.hanomboka then
 		minetest.close_formspec(player:get_player_name(), formname)
 		minetest.chat_send_player(player:get_player_name(), "Mirary lalao mahafinaritra! Tongasoa eto Madagasikara.")
 		return true
