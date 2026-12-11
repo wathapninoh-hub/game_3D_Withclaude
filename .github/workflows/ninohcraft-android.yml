@@ -50,7 +50,7 @@ jobs:
 
       - name: Bundle NinohCraft Madagascar game
         run: |
-          echo "Preparing ALJA BOT welcome screen and Malagasy visual assets"
+          echo "Building polished ALJA BOT Studio welcome screen"
           python3 - <<'PY'
           from pathlib import Path
           p = Path("ninohcraft/engine/luanti/android/app/build.gradle")
